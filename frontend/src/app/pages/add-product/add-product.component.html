@@ -1,0 +1,107 @@
+<div class="content-shell">
+  <div class="page-heading">
+    <div>
+      <h1>Új alkatrész rögzítése</h1>
+      <p>Ez az adminisztrátori felület új autóalkatrész tételek professzionális rögzítésére szolgál a rendszerben.</p>
+    </div>
+    <button mat-stroked-button routerLink="/products">Vissza a listához</button>
+  </div>
+
+  <mat-card class="form-card">
+    <mat-card-content>
+      <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="form-layout">
+        <div class="form-section">
+          <h2>Alapadatok</h2>
+          <div class="form-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>Alkatrész neve</mat-label>
+              <input matInput formControlName="name" />
+              <mat-error *ngIf="productForm.get('name')?.hasError('required')">Az alkatrész neve kötelező.</mat-error>
+              <mat-error *ngIf="productForm.get('name')?.hasError('minlength')">Minimum 2 karakter szükséges.</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Cikkszám</mat-label>
+              <input matInput formControlName="partNumber" />
+              <mat-error *ngIf="productForm.get('partNumber')?.hasError('required')">A cikkszám kötelező.</mat-error>
+              <mat-error *ngIf="productForm.get('partNumber')?.hasError('minlength')">Minimum 3 karakter szükséges.</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Kategória</mat-label>
+              <mat-select formControlName="category">
+                <mat-option *ngFor="let category of categories" [value]="category">{{ category }}</mat-option>
+              </mat-select>
+              <mat-error *ngIf="productForm.get('category')?.hasError('required')">A kategória kiválasztása kötelező.</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Márka</mat-label>
+              <input matInput formControlName="brand" />
+              <mat-error *ngIf="productForm.get('brand')?.hasError('required')">A márka kötelező.</mat-error>
+              <mat-error *ngIf="productForm.get('brand')?.hasError('minlength')">Minimum 2 karakter szükséges.</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-span">
+              <mat-label>Kompatibilis járműtípus</mat-label>
+              <input matInput formControlName="vehicleCompatibility" />
+              <mat-error *ngIf="productForm.get('vehicleCompatibility')?.hasError('required')">A kompatibilitás kötelező.</mat-error>
+              <mat-error *ngIf="productForm.get('vehicleCompatibility')?.hasError('minlength')">Minimum 2 karakter szükséges.</mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h2>Készlet- és raktáradatok</h2>
+          <div class="form-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>Egységár (Ft)</mat-label>
+              <input matInput type="number" formControlName="price" />
+              <mat-error *ngIf="productForm.get('price')?.hasError('required')">Az ár kötelező.</mat-error>
+              <mat-error *ngIf="productForm.get('price')?.hasError('pattern')">Csak szám adható meg.</mat-error>
+              <mat-error *ngIf="productForm.get('price')?.hasError('min')">Az ár legalább 1 legyen.</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Készlet</mat-label>
+              <input matInput type="number" formControlName="quantity" />
+              <mat-error *ngIf="productForm.get('quantity')?.hasError('required')">A készlet kötelező.</mat-error>
+              <mat-error *ngIf="productForm.get('quantity')?.hasError('pattern')">Csak szám adható meg.</mat-error>
+              <mat-error *ngIf="productForm.get('quantity')?.hasError('min')">Nem lehet negatív.</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Minimum készlet</mat-label>
+              <input matInput type="number" formControlName="minStock" />
+              <mat-error *ngIf="productForm.get('minStock')?.hasError('required')">A minimum készlet kötelező.</mat-error>
+              <mat-error *ngIf="productForm.get('minStock')?.hasError('pattern')">Csak szám adható meg.</mat-error>
+              <mat-error *ngIf="productForm.get('minStock')?.hasError('min')">Nem lehet negatív.</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Raktári hely</mat-label>
+              <input matInput formControlName="location" />
+              <mat-error *ngIf="productForm.get('location')?.hasError('required')">A raktári hely kötelező.</mat-error>
+              <mat-error *ngIf="productForm.get('location')?.hasError('minlength')">Minimum 2 karakter szükséges.</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-span">
+              <mat-label>Beszállító</mat-label>
+              <input matInput formControlName="supplier" />
+              <mat-error *ngIf="productForm.get('supplier')?.hasError('required')">A beszállító kötelező.</mat-error>
+              <mat-error *ngIf="productForm.get('supplier')?.hasError('minlength')">Minimum 2 karakter szükséges.</mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button mat-stroked-button type="button" routerLink="/products">Mégse</button>
+          <button mat-raised-button class="save-btn" type="submit" [disabled]="loading">
+            <span *ngIf="!loading">Mentés</span>
+            <span *ngIf="loading">Mentés...</span>
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

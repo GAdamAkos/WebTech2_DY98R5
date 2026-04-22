@@ -1,0 +1,46 @@
+<div class="login-shell">
+  <div class="login-overlay"></div>
+
+  <mat-card class="login-card">
+    <div class="login-badge">
+      <mat-icon>person_add</mat-icon>
+    </div>
+
+    <h1>Regisztráció</h1>
+    <p class="login-subtitle">Hozz létre normál felhasználói fiókot</p>
+    <p class="login-text">A regisztrált felhasználók böngészhetnek és vásárolhatnak az alkatrészek közül, de nem kezelhetnek jogosultságokat.</p>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="form-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Felhasználónév</mat-label>
+        <input matInput formControlName="username" />
+        <mat-error *ngIf="registerForm.get('username')?.hasError('required')">A felhasználónév kötelező.</mat-error>
+        <mat-error *ngIf="registerForm.get('username')?.hasError('minlength')">Minimum 3 karakter szükséges.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Jelszó</mat-label>
+        <input matInput type="password" formControlName="password" />
+        <mat-error *ngIf="registerForm.get('password')?.hasError('required')">A jelszó kötelező.</mat-error>
+        <mat-error *ngIf="registerForm.get('password')?.hasError('minlength')">Minimum 6 karakter szükséges.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Jelszó megerősítése</mat-label>
+        <input matInput type="password" formControlName="confirmPassword" />
+        <mat-error *ngIf="registerForm.get('confirmPassword')?.hasError('required')">A megerősítés kötelező.</mat-error>
+        <mat-error *ngIf="registerForm.hasError('passwordMismatch')">A két jelszó nem egyezik.</mat-error>
+      </mat-form-field>
+
+      <button mat-raised-button class="primary-action" type="submit" [disabled]="loading">
+        <span *ngIf="!loading">Regisztráció</span>
+        <span *ngIf="loading">Folyamatban...</span>
+      </button>
+    </form>
+
+    <div class="auth-switch">
+      <span>Van már fiókod?</span>
+      <a routerLink="/login">Bejelentkezés</a>
+    </div>
+  </mat-card>
+</div>

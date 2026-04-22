@@ -1,0 +1,45 @@
+<div class="login-shell">
+  <div class="login-overlay"></div>
+
+  <mat-card class="login-card">
+    <div class="login-badge">
+      <mat-icon>inventory_2</mat-icon>
+    </div>
+
+    <h1>AutoStock Pro</h1>
+    <p class="login-subtitle">Autóalkatrész-nyilvántartó és készletkezelő rendszer</p>
+    <p class="login-text">Gyors és biztonságos hozzáférés a műhely készletadatbázisához.</p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="form-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Felhasználónév</mat-label>
+        <input matInput formControlName="username" />
+        <mat-error *ngIf="loginForm.get('username')?.hasError('required')">A felhasználónév kötelező.</mat-error>
+        <mat-error *ngIf="loginForm.get('username')?.hasError('minlength')">Minimum 3 karakter szükséges.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Jelszó</mat-label>
+        <input matInput type="password" formControlName="password" />
+        <mat-error *ngIf="loginForm.get('password')?.hasError('required')">A jelszó kötelező.</mat-error>
+        <mat-error *ngIf="loginForm.get('password')?.hasError('minlength')">Minimum 6 karakter szükséges.</mat-error>
+      </mat-form-field>
+
+      <button mat-raised-button class="primary-action" type="submit" [disabled]="loading">
+        <span *ngIf="!loading">Bejelentkezés</span>
+        <span *ngIf="loading">Folyamatban...</span>
+      </button>
+    </form>
+
+
+
+    <div class="auth-switch">
+      <span>Még nincs fiókod?</span>
+      <a routerLink="/register">Regisztráció</a>
+    </div>
+    <div class="demo-box">
+      <strong>Demo admin hozzáférés</strong>
+      <span>Felhasználónév: <b>admin</b> &nbsp;|&nbsp; Jelszó: <b>admin123</b></span>
+    </div>
+  </mat-card>
+</div>

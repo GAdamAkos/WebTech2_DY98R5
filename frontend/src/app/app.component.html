@@ -1,0 +1,29 @@
+<mat-toolbar class="toolbar" *ngIf="authService.isLoggedIn()">
+  <div class="brand-wrap">
+    <div class="brand-icon">
+      <mat-icon>directions_car</mat-icon>
+    </div>
+    <div>
+      <div class="brand">AutoStock Pro</div>
+      <div class="brand-subtitle">Autóalkatrész-nyilvántartó rendszer</div>
+    </div>
+  </div>
+
+  <span class="spacer"></span>
+
+  <div class="user-chip" *ngIf="authService.getCurrentUser() as user">
+    <mat-icon>account_circle</mat-icon>
+    <span>{{ user.username }} · {{ user.role === 'admin' ? 'Admin' : 'Felhasználó' }}</span>
+  </div>
+
+  <nav class="nav-actions">
+    <button mat-button routerLink="/products" routerLinkActive="active-link">Áttekintés</button>
+    <button *ngIf="authService.isAdmin()" mat-button routerLink="/add-product" routerLinkActive="active-link">Új alkatrész</button>
+    <button *ngIf="authService.isAdmin()" mat-button routerLink="/users" routerLinkActive="active-link">Felhasználók</button>
+    <button mat-stroked-button class="logout-btn" (click)="logout()">Kijelentkezés</button>
+  </nav>
+</mat-toolbar>
+
+<div class="page-wrapper" [class.logged-in-wrapper]="authService.isLoggedIn()">
+  <router-outlet></router-outlet>
+</div>

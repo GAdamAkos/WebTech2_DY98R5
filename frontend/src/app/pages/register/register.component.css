@@ -1,0 +1,104 @@
+
+.login-shell {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  background:
+    radial-gradient(circle at top right, rgba(249, 115, 22, 0.28), transparent 28%),
+    radial-gradient(circle at bottom left, rgba(220, 38, 38, 0.24), transparent 30%),
+    linear-gradient(135deg, #0f172a 0%, #111827 45%, #1f2937 100%);
+}
+
+.login-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 26px 26px;
+  pointer-events: none;
+}
+
+.login-card {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  padding: 28px 28px 24px;
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35) !important;
+}
+
+.login-badge {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #f97316 0%, #dc2626 100%);
+  color: white;
+}
+
+.login-badge .mat-icon {
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+  line-height: 28px;
+}
+
+.login-card h1 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.1;
+}
+
+.login-subtitle {
+  margin: 10px 0 6px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.login-text {
+  margin: 0 0 18px;
+  color: #6b7280;
+}
+
+.form-grid {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.primary-action {
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f97316 0%, #dc2626 100%);
+  color: white;
+}
+
+.demo-box {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #f8fafc;
+  color: #334155;
+  display: grid;
+  gap: 6px;
+}
+
+
+.auth-switch {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: #64748b;
+}
+
+.auth-switch a {
+  color: #dc2626;
+  text-decoration: none;
+  font-weight: 700;
+}
